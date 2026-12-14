@@ -5,6 +5,7 @@ This document outlines the complete deployment and distribution system for Drago
 ## Overview
 
 The deployment system provides:
+
 - **Git-tag-based semversioning** with automatic version management
 - **Comprehensive CI/CD pipeline** with GitHub Actions
 - **Multiplatform binary distribution** (ZIP, DMG, GitHub Releases)
@@ -29,6 +30,7 @@ make ci                    # Run full CI pipeline locally
 ### 2. Creating a Release
 
 #### Automatic Release (Recommended)
+
 ```bash
 # Patch release (1.0.0 → 1.0.1)
 make release-patch
@@ -41,6 +43,7 @@ make release-major
 ```
 
 #### Manual Release
+
 ```bash
 # Specific version
 ./scripts/release.sh 1.2.3
@@ -55,26 +58,31 @@ make release-major
 ### 3. What Happens During Release
 
 1. **Version Generation**
+
    - Updates `Sources/DragobooCore/Version.swift`
    - Incorporates git commit hash and build date
    - Determines development vs. release build
 
-2. **Testing**
+1. **Testing**
+
    - Runs complete test suite
    - Generates code coverage reports
    - Performs linting and formatting checks
 
-3. **Building**
+1. **Building**
+
    - Creates release build
    - Generates .app bundle
    - Creates ZIP and DMG archives
 
-4. **Git Operations**
+1. **Git Operations**
+
    - Creates git tag (e.g., `v1.2.3`)
    - Pushes tag to remote repository
    - Generates release notes
 
-5. **GitHub Actions**
+1. **GitHub Actions**
+
    - Triggers release workflow
    - Uploads artifacts to GitHub Release
    - Creates distributable packages
@@ -84,11 +92,13 @@ make release-major
 ### 1. GitHub Releases
 
 **Automatic Distribution**
+
 - Triggered by git tag push
 - Creates GitHub Release with assets
 - Provides download links for ZIP and DMG
 
 **Assets Created:**
+
 - `Dragoboo-vX.Y.Z-macos.zip` - Simple ZIP archive
 - `Dragoboo-vX.Y.Z-macos.dmg` - macOS disk image
 - Release notes with changelog
@@ -96,6 +106,7 @@ make release-major
 ### 2. Direct Download
 
 **Files Available:**
+
 ```
 releases/vX.Y.Z/
 ├── Dragoboo.app                           # Application bundle
@@ -107,6 +118,7 @@ releases/vX.Y.Z/
 ### 3. Homebrew (Planned)
 
 **Future Distribution:**
+
 ```bash
 # Will be available
 brew install --cask dragoboo
@@ -151,10 +163,12 @@ curl -L https://github.com/your-username/dragoboo/releases/download/nightly-YYYY
 #### 1. Continuous Integration (`ci.yml`)
 
 **Triggers:**
+
 - Push to main/develop branch
 - Pull requests
 
 **Actions:**
+
 - Run comprehensive test suite
 - Generate code coverage reports
 - Build debug and release versions
@@ -164,9 +178,11 @@ curl -L https://github.com/your-username/dragoboo/releases/download/nightly-YYYY
 #### 2. Release Automation (`release.yml`)
 
 **Triggers:**
+
 - Git tag push (e.g., `v1.2.3`)
 
 **Actions:**
+
 - Run full test suite
 - Build release artifacts
 - Create GitHub Release
@@ -177,10 +193,12 @@ curl -L https://github.com/your-username/dragoboo/releases/download/nightly-YYYY
 #### 3. Nightly Builds (`nightly.yml`)
 
 **Triggers:**
+
 - Daily at 2 AM UTC
 - Manual workflow dispatch
 
 **Actions:**
+
 - Build latest development version
 - Create nightly tag
 - Upload artifacts (30-day retention)
@@ -189,17 +207,20 @@ curl -L https://github.com/your-username/dragoboo/releases/download/nightly-YYYY
 ### Workflow Features
 
 **Caching:**
+
 - Swift Package Manager cache
 - Xcode build cache
 - Dependency caching
 
 **Artifacts:**
+
 - Build outputs (ZIP, DMG)
 - Test reports (JUnit XML)
 - Coverage reports
 - Debug symbols
 
 **Notifications:**
+
 - Success/failure notifications
 - Coverage reports
 - Release announcements
@@ -217,12 +238,13 @@ curl -L https://github.com/your-username/dragoboo/releases/download/nightly-YYYY
 ### Version Sources
 
 1. **Git Tags**: Primary source for version numbers
-2. **Development**: Auto-generated from latest tag + commit
-3. **Manual**: Specified version in release scripts
+1. **Development**: Auto-generated from latest tag + commit
+1. **Manual**: Specified version in release scripts
 
 ### Version Information
 
 **Generated in `Version.swift`:**
+
 ```swift
 static let semver = "1.2.3"
 static let commit = "abc123d"
@@ -235,25 +257,30 @@ static let isDevelopment = false
 ### macOS Architecture Support
 
 **Intel (x86_64):**
+
 - Native Intel builds
 - Rosetta 2 compatibility for Apple Silicon
 
 **Apple Silicon (arm64):**
+
 - Native ARM64 builds
 - Optimal performance on M1/M2/M3 Macs
 
 **Universal Binary (Future):**
+
 - Single binary for both architectures
 - Automatic architecture selection
 
 ### Build Configurations
 
 **Debug Build:**
+
 - Development symbols included
 - Debug logging enabled
 - Faster build times
 
 **Release Build:**
+
 - Optimized for performance
 - Symbols stripped
 - Smaller binary size
@@ -263,10 +290,12 @@ static let isDevelopment = false
 ### Code Signing
 
 **Development:**
+
 - Ad-hoc signing for local builds
 - No Apple Developer account required
 
 **Release:**
+
 - Proper code signing (requires Apple Developer account)
 - Notarization for macOS Gatekeeper
 - Verified authenticity
@@ -274,10 +303,12 @@ static let isDevelopment = false
 ### Distribution Security
 
 **Checksums:**
+
 - SHA-256 hashes for all downloads
 - Verification instructions provided
 
 **Integrity:**
+
 - Git tag verification
 - Reproducible builds
 - Open source transparency
@@ -287,12 +318,14 @@ static let isDevelopment = false
 ### Build Health
 
 **Metrics Tracked:**
+
 - Build success rate
 - Test pass rate
 - Code coverage trends
 - Build duration
 
 **Alerts:**
+
 - Failed builds
 - Test failures
 - Security vulnerabilities
@@ -301,6 +334,7 @@ static let isDevelopment = false
 ### Usage Analytics
 
 **Privacy-Respecting:**
+
 - No user data collection
 - No telemetry in application
 - Anonymous download statistics only
@@ -310,6 +344,7 @@ static let isDevelopment = false
 ### Common Issues
 
 #### Build Failures
+
 ```bash
 # Check build logs
 make ci
@@ -320,6 +355,7 @@ make build
 ```
 
 #### Release Issues
+
 ```bash
 # Verify git tags
 git tag -l
@@ -332,6 +368,7 @@ git push --tags
 ```
 
 #### Distribution Problems
+
 ```bash
 # Test archives
 unzip -t archives/Dragoboo-*.zip
@@ -359,64 +396,64 @@ make pipeline
 ### Development
 
 1. **Always test locally** before pushing
-2. **Use semantic versioning** consistently
-3. **Write comprehensive tests** for new features
-4. **Document changes** in commit messages
-5. **Keep builds fast** and efficient
+1. **Use semantic versioning** consistently
+1. **Write comprehensive tests** for new features
+1. **Document changes** in commit messages
+1. **Keep builds fast** and efficient
 
 ### Release Management
 
 1. **Test releases** on multiple macOS versions
-2. **Verify signatures** and notarization
-3. **Update documentation** with each release
-4. **Announce releases** to users
-5. **Monitor feedback** and issues
+1. **Verify signatures** and notarization
+1. **Update documentation** with each release
+1. **Announce releases** to users
+1. **Monitor feedback** and issues
 
 ### Security
 
 1. **Never commit secrets** to repository
-2. **Use secure channels** for sensitive operations
-3. **Verify downloads** with checksums
-4. **Keep dependencies updated**
-5. **Respond quickly** to security issues
+1. **Use secure channels** for sensitive operations
+1. **Verify downloads** with checksums
+1. **Keep dependencies updated**
+1. **Respond quickly** to security issues
 
 ## Future Enhancements
 
 ### Planned Features
 
 1. **Homebrew Formula** - Automated brew cask
-2. **Auto-updater** - In-app update mechanism
-3. **Delta Updates** - Smaller update downloads
-4. **Rollback Support** - Easy version rollback
-5. **Analytics Dashboard** - Usage statistics
+1. **Auto-updater** - In-app update mechanism
+1. **Delta Updates** - Smaller update downloads
+1. **Rollback Support** - Easy version rollback
+1. **Analytics Dashboard** - Usage statistics
 
 ### Infrastructure
 
 1. **CDN Distribution** - Faster downloads
-2. **Mirror Sites** - Redundant availability
-3. **Beta Channel** - Early access program
-4. **Crash Reporting** - Automated error collection
-5. **Performance Monitoring** - Usage analytics
+1. **Mirror Sites** - Redundant availability
+1. **Beta Channel** - Early access program
+1. **Crash Reporting** - Automated error collection
+1. **Performance Monitoring** - Usage analytics
 
 ## Contributing
 
 ### Release Process
 
 1. **Follow semver** guidelines
-2. **Test thoroughly** before release
-3. **Document changes** in release notes
-4. **Coordinate** with maintainers
-5. **Monitor** post-release feedback
+1. **Test thoroughly** before release
+1. **Document changes** in release notes
+1. **Coordinate** with maintainers
+1. **Monitor** post-release feedback
 
 ### Infrastructure
 
 1. **Improve build scripts** for efficiency
-2. **Enhance CI/CD** pipeline
-3. **Add monitoring** and alerting
-4. **Optimize** distribution methods
-5. **Maintain** documentation
+1. **Enhance CI/CD** pipeline
+1. **Add monitoring** and alerting
+1. **Optimize** distribution methods
+1. **Maintain** documentation
 
----
+______________________________________________________________________
 
 **For detailed build instructions, see [BUILD.md](BUILD.md)**
 **For installation help, see [INSTALL.md](INSTALL.md)**

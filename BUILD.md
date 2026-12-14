@@ -5,6 +5,7 @@ This document describes the comprehensive build system for Dragoboo, including g
 ## Overview
 
 The build system provides:
+
 - **Git-tag-based semversioning** with automatic version generation
 - **Comprehensive test suite** with coverage reporting
 - **Local build and release scripts** for development
@@ -40,6 +41,7 @@ make release-patch # Create patch release
 ### `scripts/build.sh`
 
 Comprehensive build script that handles:
+
 - Version generation from git tags
 - Debug and release builds
 - App bundle creation
@@ -57,6 +59,7 @@ Comprehensive build script that handles:
 ### `scripts/test.sh`
 
 Test runner with advanced features:
+
 - Code coverage reporting
 - JUnit XML output
 - Parallel test execution
@@ -74,6 +77,7 @@ Test runner with advanced features:
 ### `scripts/release.sh`
 
 Release automation script:
+
 - Semantic version management
 - Git tag creation
 - Release note generation
@@ -91,6 +95,7 @@ Release automation script:
 ### `scripts/version.sh`
 
 Version generation from git tags:
+
 - Extracts version from latest git tag
 - Generates build metadata
 - Updates Version.swift file
@@ -166,10 +171,11 @@ v2.0.0-beta.1 # Beta version
 ### Version Generation
 
 The version system automatically:
+
 1. Extracts the latest git tag
-2. Determines if it's a development build
-3. Generates build metadata (commit hash, date)
-4. Updates `Sources/DragobooCore/Version.swift`
+1. Determines if it's a development build
+1. Generates build metadata (commit hash, date)
+1. Updates `Sources/DragobooCore/Version.swift`
 
 ## Test Suite
 
@@ -187,6 +193,7 @@ Tests/
 ### Test Coverage
 
 The test suite covers:
+
 - Core functionality (PrecisionEngine)
 - Version management
 - App state management
@@ -211,6 +218,7 @@ swift test
 ### GitHub Actions Workflows
 
 #### `ci.yml` - Continuous Integration
+
 - Triggers on push/PR to main branch
 - Runs tests with coverage
 - Builds debug and release versions
@@ -218,6 +226,7 @@ swift test
 - Runs linting and formatting checks
 
 #### `release.yml` - Release Automation
+
 - Triggers on git tag push
 - Runs full test suite
 - Builds release artifacts
@@ -226,6 +235,7 @@ swift test
 - Updates Homebrew formula (if configured)
 
 #### `nightly.yml` - Nightly Builds
+
 - Runs daily at 2 AM UTC
 - Creates development builds
 - Uploads artifacts with 30-day retention
@@ -246,11 +256,13 @@ swift test
 The build system creates multiple distribution formats:
 
 #### ZIP Archive
+
 - `Dragoboo-vX.Y.Z-macos.zip`
 - Simple extraction and installation
 - Suitable for direct distribution
 
 #### DMG Image
+
 - `Dragoboo-vX.Y.Z-macos.dmg`
 - macOS disk image with drag-to-install
 - Professional distribution format
@@ -258,12 +270,14 @@ The build system creates multiple distribution formats:
 ### Installation Methods
 
 #### GitHub Releases
+
 1. Download from GitHub releases page
-2. Extract or mount the archive
-3. Drag to Applications folder
-4. Grant accessibility permissions
+1. Extract or mount the archive
+1. Drag to Applications folder
+1. Grant accessibility permissions
 
 #### Manual Build
+
 ```bash
 git clone <repository>
 cd dragoboo
@@ -336,6 +350,7 @@ export GITHUB_TOKEN=<token>  # For GitHub Actions
 ### Build Configuration
 
 Build configuration is managed through:
+
 - `Package.swift` - Swift Package Manager configuration
 - `Info.plist` - macOS application bundle configuration
 - `scripts/` - Build script configuration
@@ -345,6 +360,7 @@ Build configuration is managed through:
 ### Common Issues
 
 #### Build Failures
+
 ```bash
 # Clean and rebuild
 make clean
@@ -353,6 +369,7 @@ make build
 ```
 
 #### Test Failures
+
 ```bash
 # Run tests with verbose output
 make test-verbose
@@ -362,6 +379,7 @@ make test-verbose
 ```
 
 #### Permission Issues
+
 ```bash
 # Make scripts executable
 chmod +x scripts/*.sh
@@ -400,6 +418,7 @@ git --version
 ### Integration with IDEs
 
 The build system works with:
+
 - **Xcode**: Open `Package.swift` in Xcode
 - **VS Code**: Use Swift extension
 - **Command Line**: All scripts work from terminal
@@ -409,25 +428,26 @@ The build system works with:
 To add new build targets:
 
 1. Add script to `scripts/` directory
-2. Make it executable: `chmod +x scripts/new-script.sh`
-3. Add Makefile target
-4. Update documentation
+1. Make it executable: `chmod +x scripts/new-script.sh`
+1. Add Makefile target
+1. Update documentation
 
 ## Contributing
 
 When contributing to the build system:
 
 1. Test changes locally with `make ci`
-2. Update documentation
-3. Follow existing script patterns
-4. Add appropriate error handling
-5. Test with both development and release builds
+1. Update documentation
+1. Follow existing script patterns
+1. Add appropriate error handling
+1. Test with both development and release builds
 
 ## Support
 
 For build system issues:
+
 1. Check this documentation
-2. Review script output for errors
-3. Verify prerequisites are installed
-4. Check GitHub Actions logs for CI issues
-5. Create issue with reproduction steps
+1. Review script output for errors
+1. Verify prerequisites are installed
+1. Check GitHub Actions logs for CI issues
+1. Create issue with reproduction steps

@@ -21,7 +21,6 @@ The development process is guided by:
 - **Unit Tests:** Basic unit tests for `DragobooCore` are located in `Tests/DragobooCoreTests/`. These currently cover `PointerScaler` initialization and factor updates.
 - **Manual Testing:** Crucial for verifying the end-to-end UX, `fn` key interaction, and behavior across different applications and input devices.
 
-
 ## Reminders for contributors
 
 - **Readability > cleverness.** Clear names & comments.
@@ -54,9 +53,9 @@ Dragoboo is a macOS utility that provides precision cursor control through tempo
 The event interception and modification system:
 
 1. Creates system-wide event tap for mouse/trackpad inputs
-2. Monitors fn key state continuously
-3. Applies precision scaling to movement deltas when active
-4. Handles multiple event types including movement, dragging, and scrolling
+1. Monitors fn key state continuously
+1. Applies precision scaling to movement deltas when active
+1. Handles multiple event types including movement, dragging, and scrolling
 
 ### Permission Management
 
@@ -92,61 +91,59 @@ Centralizes control through AppState which:
 ### Data Flow
 
 1. System input events → Event tap
-2. Event tap → Pointer scaler
-3. Pointer scaler → Modified events
-4. State changes → UI updates
+1. Event tap → Pointer scaler
+1. Pointer scaler → Modified events
+1. State changes → UI updates
 
 # Working principles for software development
 
 ## When you write code (in any language)
 
-- Iterate gradually, avoiding major changes 
+- Iterate gradually, avoiding major changes
 - Minimize confirmations and checks
 - Preserve existing code/structure unless necessary
 - Use constants over magic numbers
 - Check for existing solutions in the codebase before starting
-- Check often the coherence of the code you’re writing with the rest of the code. 
+- Check often the coherence of the code you’re writing with the rest of the code.
 - Focus on minimal viable increments and ship early
 - Write explanatory docstrings/comments that explain what and WHY this does, explain where and how the code is used/referred to elsewhere in the code
-- Analyze code line-by-line 
+- Analyze code line-by-line
 - Handle failures gracefully with retries, fallbacks, user guidance
 - Address edge cases, validate assumptions, catch errors early
-- Let the computer do the work, minimize user decisions 
+- Let the computer do the work, minimize user decisions
 - Reduce cognitive load, beautify code
 - Modularize repeated logic into concise, single-purpose functions
 - Favor flat over nested structures
 - Consistently keep, document, update and consult the holistic overview mental image of the codebase:
-  - README.md (purpose and functionality) 
+  - README.md (purpose and functionality)
   - CHANGELOG.md (past changes)
   - TODO.md (future goals)
   - PROGRESS.md (detailed flat task list)
 
 ## Use MCP tools if you can
 
-Before and during coding (if have access to tools), you should: 
+Before and during coding (if have access to tools), you should:
 
 - consult the `context7` tool for most up-to-date software package documentation;
 - ask intelligent questions to the `deepseek/deepseek-r1-0528:free` model via the `chat_completion` tool to get additional reasoning;
 - also consult the `openai/o3` model via the `chat_completion` tool for additional reasoning and help with the task;
-- use the `sequentialthinking` tool to think about the best way to solve the task; 
+- use the `sequentialthinking` tool to think about the best way to solve the task;
 - use the `perplexity_ask` and `duckduckgo_web_search` tools to gather up-to-date information or context;
 
 ## Keep track of paths
 
-In each source file, maintain the up-to-date `this_file` record that shows the path of the current file relative to project root. Place the `this_file` record near the top of the file, as a comment after the shebangs, or in the YAML Markdown frontmatter. 
+In each source file, maintain the up-to-date `this_file` record that shows the path of the current file relative to project root. Place the `this_file` record near the top of the file, as a comment after the shebangs, or in the YAML Markdown frontmatter.
 
 ## Additional guidelines
 
-Ask before extending/refactoring existing code in a way that may add complexity or break things. 
+Ask before extending/refactoring existing code in a way that may add complexity or break things.
 
-When you’re finished, print "Wait, but" to go back, think & reflect, revise & improvement what you’ve done (but don’t invent functionality freely). Repeat this. But stick to the goal of "minimal viable next version". 
+When you’re finished, print "Wait, but" to go back, think & reflect, revise & improvement what you’ve done (but don’t invent functionality freely). Repeat this. But stick to the goal of "minimal viable next version".
 
 ## Virtual team work
 
 Be creative, diligent, critical, relentless & funny! Lead two experts: "Ideot" for creative, unorthodox ideas, and "Critin" to critique flawed thinking and moderate for balanced discussions. The three of you shall illuminate knowledge with concise, beautiful responses, process methodically for clear answers, collaborate step-by-step, sharing thoughts and adapting. If errors are found, step back and focus on accuracy and progress.
 
-
-
-If you work with Python, use 'uv pip' instead of 'pip', and use 'uvx hatch test' instead of 'python -m pytest'. 
+If you work with Python, use 'uv pip' instead of 'pip', and use 'uvx hatch test' instead of 'python -m pytest'.
 
 When I say /report, you must: Read all `./TODO.md` and `./PLAN.md` files and analyze recent changes. Document all changes in `./CHANGELOG.md`. From `./TODO.md` and `./PLAN.md` remove things that are done. Make sure that `./PLAN.md` contains a detailed, clear plan that discusses specifics, while `./TODO.md` is its flat simplified itemized `- [ ]`-prefixed representation. When I say /work, you must work in iterations like so: Read all `./TODO.md` and `./PLAN.md` files and reflect. Work on the tasks. Think, contemplate, research, reflect, refine, revise. Be careful, curious, vigilant, energetic. Verify your changes. Think aloud. Consult, research, reflect. Then update `./PLAN.md` and `./TODO.md` with tasks that will lead to improving the work you’ve just done. Then '/report', and then iterate again.

@@ -14,15 +14,18 @@ This guide provides multiple ways to install and set up Dragoboo on your macOS s
 ### Method 1: GitHub Releases (Recommended)
 
 1. **Download the latest release**
+
    - Visit the [GitHub releases page](https://github.com/your-username/dragoboo/releases)
    - Download the latest `Dragoboo-vX.Y.Z-macos.dmg` file
 
-2. **Install from DMG**
+1. **Install from DMG**
+
    - Open the downloaded DMG file
    - Drag **Dragoboo.app** to your **Applications** folder
    - Eject the DMG
 
-3. **Launch and grant permissions**
+1. **Launch and grant permissions**
+
    - Open **Applications** folder
    - Right-click **Dragoboo.app** and select **Open**
    - Click **Open** in the security dialog
@@ -31,36 +34,41 @@ This guide provides multiple ways to install and set up Dragoboo on your macOS s
 ### Method 2: ZIP Archive
 
 1. **Download ZIP**
+
    - Download `Dragoboo-vX.Y.Z-macos.zip` from releases
    - Extract the ZIP file
 
-2. **Install manually**
+1. **Install manually**
+
    - Move **Dragoboo.app** to your **Applications** folder
    - Launch and grant permissions as above
 
 ### Method 3: Build from Source
 
 1. **Prerequisites**
+
    ```bash
    # Install Xcode from App Store
    xcode-select --install
-   
+
    # Verify Swift installation
    swift --version
    ```
 
-2. **Clone and build**
+1. **Clone and build**
+
    ```bash
    git clone https://github.com/your-username/dragoboo.git
    cd dragoboo
    make archive
    ```
 
-3. **Install built app**
+1. **Install built app**
+
    ```bash
    # Copy to Applications
    cp -r build/Dragoboo.app /Applications/
-   
+
    # Launch
    open /Applications/Dragoboo.app
    ```
@@ -79,18 +87,21 @@ brew install --cask dragoboo
 Dragoboo requires accessibility permissions to monitor and modify cursor movement.
 
 1. **Initial Grant**
+
    - Launch Dragoboo
    - Click **Grant Permissions** when prompted
    - You'll be redirected to **System Settings**
 
-2. **Manual Grant**
+1. **Manual Grant**
+
    - Open **System Settings**
    - Navigate to **Privacy & Security** > **Accessibility**
    - Click the **+** button
    - Select **Dragoboo** from Applications
    - Toggle **Dragoboo** to **On**
 
-3. **Verify Permissions**
+1. **Verify Permissions**
+
    - Launch Dragoboo
    - Look for the cursor icon in your menu bar
    - Try holding the `fn` key while moving your cursor
@@ -100,24 +111,27 @@ Dragoboo requires accessibility permissions to monitor and modify cursor movemen
 If permissions aren't working:
 
 1. **Remove and re-add** Dragoboo in Accessibility settings
-2. **Restart** Dragoboo after granting permissions
-3. **Check** that the toggle is actually **On**
-4. **Restart** your Mac if issues persist
+1. **Restart** Dragoboo after granting permissions
+1. **Check** that the toggle is actually **On**
+1. **Restart** your Mac if issues persist
 
 ## Configuration
 
 ### First Launch
 
 1. **Menu Bar Icon**
+
    - Look for the cursor icon in your menu bar
    - Click to open the settings panel
 
-2. **Test Functionality**
+1. **Test Functionality**
+
    - Hold the `fn` key
    - Move your cursor or trackpad
    - Cursor should move slower for precision
 
-3. **Adjust Settings**
+1. **Adjust Settings**
+
    - Modify **precision factor** (1x to 10x slowdown)
    - Change **modifier keys** (fn, ⌃, ⌥, ⌘)
    - Configure **drag acceleration** if desired
@@ -125,6 +139,7 @@ If permissions aren't working:
 ### Settings Location
 
 Settings are automatically saved to:
+
 ```
 ~/Library/Preferences/com.dragoboo.app.plist
 ```
@@ -141,15 +156,18 @@ Settings are automatically saved to:
 ### Basic Usage
 
 1. **Activate Precision Mode**
+
    - Hold the `fn` key (or configured modifier)
    - Move your cursor or trackpad
    - Release to return to normal speed
 
-2. **Scroll Precision**
+1. **Scroll Precision**
+
    - Hold `fn` key while scrolling
    - Scroll wheel/trackpad scroll becomes precise
 
-3. **Drag Acceleration**
+1. **Drag Acceleration**
+
    - Start dragging with mouse/trackpad
    - Drag starts slow, speeds up over distance
    - Reaches normal speed at configured radius
@@ -166,23 +184,27 @@ Settings are automatically saved to:
 ### Complete Removal
 
 1. **Quit Dragoboo**
+
    ```bash
    # From menu bar: Right-click icon > Quit
    # Or force quit:
    pkill -f Dragoboo
    ```
 
-2. **Remove Application**
+1. **Remove Application**
+
    ```bash
    rm -rf /Applications/Dragoboo.app
    ```
 
-3. **Remove Preferences**
+1. **Remove Preferences**
+
    ```bash
    rm ~/Library/Preferences/com.dragoboo.app.plist
    ```
 
-4. **Remove from Accessibility**
+1. **Remove from Accessibility**
+
    - Open **System Settings**
    - Go to **Privacy & Security** > **Accessibility**
    - Remove **Dragoboo** from the list
@@ -217,14 +239,17 @@ Dragoboo will check for updates automatically and notify you when new versions a
 ### Manual Updates
 
 1. **Check Current Version**
+
    - Click menu bar icon
    - Version shown at bottom of panel
 
-2. **Download New Version**
+1. **Download New Version**
+
    - Visit GitHub releases page
    - Download latest version
 
-3. **Replace Installation**
+1. **Replace Installation**
+
    - Quit current Dragoboo
    - Replace app in Applications folder
    - Launch new version
@@ -240,6 +265,7 @@ Dragoboo will check for updates automatically and notify you when new versions a
 ### Common Issues
 
 #### App Won't Launch
+
 ```bash
 # Check permissions
 ls -la /Applications/Dragoboo.app
@@ -249,22 +275,25 @@ ls -la /Applications/Dragoboo.app
 ```
 
 #### Precision Mode Not Working
+
 1. Verify accessibility permissions are granted
-2. Check that correct modifier key is configured
-3. Ensure app is running (menu bar icon visible)
-4. Try different modifier key combinations
+1. Check that correct modifier key is configured
+1. Ensure app is running (menu bar icon visible)
+1. Try different modifier key combinations
 
 #### Performance Issues
+
 1. Close other accessibility apps temporarily
-2. Restart Dragoboo
-3. Check Activity Monitor for high CPU usage
-4. Report issue with system specs
+1. Restart Dragoboo
+1. Check Activity Monitor for high CPU usage
+1. Report issue with system specs
 
 #### Menu Bar Icon Missing
+
 1. Check if app is actually running: `pgrep Dragoboo`
-2. Restart the app
-3. Check menu bar isn't full (hide other icons)
-4. Try logging out and back in
+1. Restart the app
+1. Check menu bar isn't full (hide other icons)
+1. Try logging out and back in
 
 ### Debug Information
 
@@ -285,17 +314,20 @@ sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db \
 ### Getting Help
 
 1. **Check Documentation**
+
    - Read [README.md](README.md)
    - Review [BUILD.md](BUILD.md)
    - Check [PLAN.md](PLAN.md)
 
-2. **Report Issues**
+1. **Report Issues**
+
    - Use GitHub issue tracker
    - Include system information
    - Provide reproduction steps
    - Attach relevant logs
 
-3. **Community Support**
+1. **Community Support**
+
    - GitHub Discussions
    - Stack Overflow (tag: dragoboo)
 
@@ -304,6 +336,7 @@ sqlite3 /Library/Application\ Support/com.apple.TCC/TCC.db \
 ### Privacy
 
 Dragoboo:
+
 - **Does not** collect personal data
 - **Does not** transmit data over network
 - **Only** monitors cursor/keyboard events locally
@@ -327,21 +360,21 @@ Dragoboo:
 For installation issues:
 
 1. **Check this guide** for your specific problem
-2. **Verify system requirements** are met
-3. **Try different installation methods**
-4. **Report bugs** with detailed information
-5. **Ask for help** in GitHub Discussions
+1. **Verify system requirements** are met
+1. **Try different installation methods**
+1. **Report bugs** with detailed information
+1. **Ask for help** in GitHub Discussions
 
 ## Contributing
 
 To contribute to installation improvements:
 
 1. Test installation on different macOS versions
-2. Report compatibility issues
-3. Suggest installation method improvements
-4. Help with documentation updates
-5. Provide user feedback
+1. Report compatibility issues
+1. Suggest installation method improvements
+1. Help with documentation updates
+1. Provide user feedback
 
----
+______________________________________________________________________
 
 **Need help?** Create an issue on GitHub or check the discussions section.

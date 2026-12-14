@@ -400,16 +400,19 @@ jobs:
 ## How to Add These Workflows
 
 1. **Create the directory structure**:
+
    ```bash
    mkdir -p .github/workflows
    ```
 
-2. **Create each workflow file** with the content above:
+1. **Create each workflow file** with the content above:
+
    - `.github/workflows/ci.yml`
    - `.github/workflows/release.yml`
    - `.github/workflows/nightly.yml`
 
-3. **Commit and push the workflows**:
+1. **Commit and push the workflows**:
+
    ```bash
    git add .github/workflows/
    git commit -m "Add GitHub Actions workflows for CI/CD"

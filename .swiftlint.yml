@@ -2,12 +2,10 @@
 
 # SwiftLint configuration for Dragoboo
 # https://github.com/realm/SwiftLint
-
 # Directories to include in linting
 included:
   - Sources/
   - Tests/
-
 # Directories to exclude from linting
 excluded:
   - .build/
@@ -16,12 +14,10 @@ excluded:
   - coverage/
   - reports/
   - Package.swift
-
 # Rules to disable
 disabled_rules:
-  - trailing_comma  # Allow trailing commas in arrays/dictionaries
-  - todo           # Allow TODO comments during development
-
+  - trailing_comma # Allow trailing commas in arrays/dictionaries
+  - todo # Allow TODO comments during development
 # Rules to enable (opt-in)
 opt_in_rules:
   - array_init
@@ -70,7 +66,6 @@ opt_in_rules:
   - vertical_parameter_alignment_on_call
   - vertical_whitespace_closing_braces
   - yoda_condition
-
 # Custom rule configurations
 line_length:
   warning: 120
@@ -78,24 +73,19 @@ line_length:
   ignores_urls: true
   ignores_function_declarations: true
   ignores_comments: true
-
 function_body_length:
   warning: 50
   error: 100
-
 file_length:
   warning: 500
   error: 1000
   ignore_comment_only_lines: true
-
 type_body_length:
   warning: 300
   error: 500
-
 cyclomatic_complexity:
   warning: 10
   error: 20
-
 identifier_name:
   min_length: 1
   max_length: 40
@@ -110,7 +100,6 @@ identifier_name:
     - ay
     - ui
     - os
-
 type_name:
   min_length: 3
   max_length: 40
@@ -120,24 +109,18 @@ type_name:
     - Key
     - App
     - UI
-
 nesting:
   type_level: 2
   function_level: 3
-
 force_cast:
   severity: error
-
 force_try:
   severity: error
-
 force_unwrapping:
   severity: warning
-
 file_header:
   required_pattern: |
-                    \/\/ this_file: .*\.swift
-
+    \/\/ this_file: .*\.swift
 # Custom rules for specific patterns
 custom_rules:
   no_print:
@@ -145,7 +128,6 @@ custom_rules:
     regex: "\\bprint\\("
     message: "Use proper logging instead of print()"
     severity: warning
-  
   no_force_unwrapping_in_tests:
     name: "No force unwrapping in tests"
     regex: "\\!(?![=!])"
@@ -154,22 +136,18 @@ custom_rules:
     included: ".*Tests\\.swift"
     message: "Use XCTUnwrap or proper error handling in tests"
     severity: warning
-  
   no_hardcoded_strings:
     name: "No hardcoded strings"
     regex: "\\\"[^\\\"]{20,}\\\""
     message: "Consider using constants for long strings"
     severity: warning
-  
   proper_spacing_around_operators:
     name: "Proper spacing around operators"
     regex: "\\S(\\+|\\-|\\*|\\/|=|==|!=|<=|>=|<|>|&&|\\|\\||\\?\\?|\\?:|\\+=|\\-=|\\*=|\\/=)\\S"
     message: "Operators should have spaces around them"
     severity: warning
-
 # Reporter configuration
 reporter: "xcode"
-
 # Analyzer rules (require full project analysis)
 analyzer_rules:
   - unused_declaration
